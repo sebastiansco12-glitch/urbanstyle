@@ -576,7 +576,7 @@
         <div class="hero-content">
             <h1>ESTILO QUE <span>HABLA</span></h1>
             <p>Ropa urbana con personalidad. Looks que marcan la diferencia, directo a tu puerta.</p>
-            <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="btn-hero" target="_blank">COMPRAR AHORA</a>
+            <a href="https://wa.me/5491155551234?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="btn-hero" target="_blank">COMPRAR AHORA</a>
         </div>
     </section>
 
@@ -687,12 +687,9 @@
     </footer>
 
     <!-- WhatsApp Flotante -->
-    <a id="whatsappFloat" href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="whatsapp-float" target="_blank" title="Chateá con nosotros">
+    <a id="whatsappFloat" href="https://wa.me/5491155551234?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="whatsapp-float" target="_blank" title="Chateá con nosotros">
         💬
     </a>
-
-    <!-- Admin link (oculto, clickeable) -->
-    <a href="admin.html" style="position:fixed; bottom:2rem; left:2rem; background:#333; color:#fff; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:1rem; opacity:0.3; transition:opacity 0.3s; z-index:200;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.3" title="Admin Panel">⚙️</a>
 
     <script>
         // Productos por defecto (si no hay nada en localStorage)
@@ -704,12 +701,12 @@
         ];
 
         // Cargar config
-        const config = JSON.parse(localStorage.getItem('urbastyle_config')) || { whatsappNumber: '5491112345678' };
+        const config = JSON.parse(localStorage.getItem('urbastyle_config')) || { whatsappNumber: '5491155551234' };
 
         // Actualizar links de WhatsApp
         document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
             const href = link.getAttribute('href');
-            link.setAttribute('href', href.replace(/5491112345678/, config.whatsappNumber));
+            link.setAttribute('href', href.replace(/5491155551234/, config.whatsappNumber));
         });
 
         // Cargar productos
