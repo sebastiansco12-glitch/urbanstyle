@@ -641,72 +641,7 @@
     <!-- Productos destacados -->
     <section class="destacados" id="productos">
         <h2>PRODUCTOS DESTACADOS</h2>
-        <div class="prod-grid">
-
-            <div class="prod-card">
-                <div class="prod-img">
-                    <span class="prod-badge">-20%</span>
-                    👕
-                </div>
-                <div class="prod-body">
-                    <h3>Remera Oversize</h3>
-                    <div class="precio">
-                        <span class="precio-actual">$10.000</span>
-                        <span class="precio-ant">$12.500</span>
-                    </div>
-                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Remera%20Oversize" class="btn-add" target="_blank">
-                        💬 Consultar
-                    </a>
-                </div>
-            </div>
-
-            <div class="prod-card">
-                <div class="prod-img">
-                    👖
-                </div>
-                <div class="prod-body">
-                    <h3>Jogger Cargo</h3>
-                    <div class="precio">
-                        <span class="precio-actual">$18.200</span>
-                    </div>
-                    <a href="https://wa.me/5491112345678?text=Quiero%20el%20Jogger%20Cargo" class="btn-add" target="_blank">
-                        💬 Consultar
-                    </a>
-                </div>
-            </div>
-
-            <div class="prod-card">
-                <div class="prod-img">
-                    <span class="prod-badge">Nuevo</span>
-                    🧥
-                </div>
-                <div class="prod-body">
-                    <h3>Campera Urbana</h3>
-                    <div class="precio">
-                        <span class="precio-actual">$28.900</span>
-                    </div>
-                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Campera%20Urbana" class="btn-add" target="_blank">
-                        💬 Consultar
-                    </a>
-                </div>
-            </div>
-
-            <div class="prod-card">
-                <div class="prod-img">
-                    🧢
-                </div>
-                <div class="prod-body">
-                    <h3>Gorra Trucker</h3>
-                    <div class="precio">
-                        <span class="precio-actual">$7.900</span>
-                    </div>
-                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Gorra%20Trucker" class="btn-add" target="_blank">
-                        💬 Consultar
-                    </a>
-                </div>
-            </div>
-
-        </div>
+        <div class="prod-grid" id="prodGrid"></div>
     </section>
 
     <!-- Banner App -->
@@ -752,9 +687,61 @@
     </footer>
 
     <!-- WhatsApp Flotante -->
-    <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="whatsapp-float" target="_blank" title="Chateá con nosotros">
+    <a id="whatsappFloat" href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="whatsapp-float" target="_blank" title="Chateá con nosotros">
         💬
     </a>
+
+    <!-- Admin link (oculto, clickeable) -->
+    <a href="admin.html" style="position:fixed; bottom:2rem; left:2rem; background:#333; color:#fff; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:1rem; opacity:0.3; transition:opacity 0.3s; z-index:200;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.3" title="Admin Panel">⚙️</a>
+
+    <script>
+        // Productos por defecto (si no hay nada en localStorage)
+        const defaultProducts = [
+            { name: 'Remera Oversize', price: 10000, oldPrice: 12500, description: 'Algodón peinado 220gr. Corte relaxed. 6 colores.', badge: '-20%', emoji: '👕', image: null },
+            { name: 'Jogger Cargo', price: 18200, oldPrice: null, description: 'Saraza premium, tiro medio, 4 bolsillos.', badge: '', emoji: '👖', image: null },
+            { name: 'Campera Urbana', price: 28900, oldPrice: null, description: 'Nylon impermeable, forrada. Capucha desmontable.', badge: 'Nuevo', emoji: '🧥', image: null },
+            { name: 'Gorra Trucker', price: 7900, oldPrice: null, description: 'Structurada, malla, visera curva. Personalizable.', badge: '', emoji: '🧢', image: null }
+        ];
+
+        // Cargar config
+        const config = JSON.parse(localStorage.getItem('urbastyle_config')) || { whatsappNumber: '5491112345678' };
+
+        // Actualizar links de WhatsApp
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            const href = link.getAttribute('href');
+            link.setAttribute('href', href.replace(/5491112345678/, config.whatsappNumber));
+        });
+
+        // Cargar productos
+        let products = JSON.parse(localStorage.getItem('urbastyle_products'));
+        if (!products || products.length === 0) {
+            products = defaultProducts;
+        }
+
+        // Renderizar productos
+        const grid = document.getElementById('prodGrid');
+        grid.innerHTML = products.map(p => {
+            const whatsappText = p.whatsappText || `Quiero el/la ${p.name}`;
+            const whatsappUrl = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+            return `
+                <div class="prod-card">
+                    <div class="prod-img">
+                        ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
+                        ${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">` : (p.emoji || '📦')}
+                    </div>
+                    <div class="prod-body">
+                        <h3>${p.name}</h3>
+                        <div class="precio">
+                            <span class="precio-actual">$${p.price.toLocaleString()}</span>
+                            ${p.oldPrice ? `<span class="precio-ant">$${p.oldPrice.toLocaleString()}</span>` : ''}
+                        </div>
+                        ${p.description ? `<p style="color:#666;font-size:0.85rem;margin-bottom:1rem;">${p.description}</p>` : ''}
+                        <a href="${whatsappUrl}" class="btn-add" target="_blank">💬 Consultar</a>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    </script>
 
 </body>
 </html>

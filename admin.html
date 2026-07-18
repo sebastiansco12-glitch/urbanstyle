@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - UrbaStyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f5f5; color: #1a1a1a; }
+
+        .admin-header {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 { font-size: 1.5rem; font-weight: 700; }
+        .admin-header h1 span { color: #ff4d4d; }
+
+        .admin-header a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: #333;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .admin-header a:hover { background: #444; }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff4d4d;
+        }
+
+        .form-group textarea { resize: vertical; min-height: 60px; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Image upload */
+        .img-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border 0.2s;
+        }
+
+        .img-upload:hover { border-color: #ff4d4d; }
+
+        .img-upload input { display: none; }
+
+        .img-upload p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .img-preview {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: #ff4d4d; color: #fff; }
+        .btn-primary:hover { background: #e63939; }
+
+        .btn-success { background: #25D366; color: #fff; }
+        .btn-success:hover { background: #1da851; }
+
+        .btn-secondary { background: #e0e0e0; color: #333; }
+        .btn-secondary:hover { background: #d0d0d0; }
+
+        .btn-danger { background: #ff4d4d; color: #fff; }
+        .btn-danger:hover { background: #e63939; }
+
+        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+
+        /* Product list */
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .product-item:hover { background: #f9f9f9; }
+
+        .product-item-img {
+            width: 60px;
+            height: 60px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .product-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-item-info {
+            flex: 1;
+        }
+
+        .product-item-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .product-item-info p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .product-item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: #fff;
+            border-radius: 8px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .stat-box .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff4d4d;
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .admin-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-header">
+        <h1>Urba<span>Style</span> Admin</h1>
+        <a href="index.html">← Volver a la tienda</a>
+    </div>
+
+    <div class="admin-container">
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="number" id="totalProducts">0</div>
+                <div class="label">Productos</div>
+            </div>
+            <div class="stat-box">
+                <div class="number" id="totalCategories">4</div>
+                <div class="label">Categorías</div>
+            </div>
+            <div class="stat-box">
+                <div class="number" id="lastUpdate">-</div>
+                <div class="label">Última edición</div>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <!-- Lista de productos -->
+            <div>
+                <div class="card">
+                    <h2>📦 Mis Productos</h2>
+                    <div id="productList"></div>
+                    <button class="btn btn-primary" onclick="openAddModal()" style="width:100%; margin-top:1rem;">
+                        + Agregar Producto
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel lateral -->
+            <div>
+                <div class="card">
+                    <h2>⚙️ Configuración</h2>
+
+                    <div class="form-group">
+                        <label>Número de WhatsApp</label>
+                        <input type="text" id="whatsappNumber" placeholder="5491112345678">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre de la tienda</label>
+                        <input type="text" id="storeName" placeholder="UrbaStyle">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="saveConfig()" style="width:100%;">
+                        💾 Guardar Config
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h2>📤 Exportar / Importar</h2>
+                    <p style="font-size:0.85rem; color:#888; margin-bottom:1rem;">
+                        Exportá tus productos para guardar una copia o importarlos en otro navegador.
+                    </p>
+                    <button class="btn btn-success" onclick="exportData()" style="width:100%; margin-bottom:0.5rem;">
+                        📥 Exportar JSON
+                    </button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()" style="width:100%;">
+                        📤 Importar JSON
+                    </button>
+                    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Agregar/Editar -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <h2 id="modalTitle">Agregar Producto</h2>
+
+            <input type="hidden" id="editId">
+
+            <div class="form-group">
+                <label>Nombre del producto *</label>
+                <input type="text" id="prodName" placeholder="Ej: Remera Oversize">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Precio actual *</label>
+                    <input type="number" id="prodPrice" placeholder="10000">
+                </div>
+                <div class="form-group">
+                    <label>Precio anterior (opcional)</label>
+                    <input type="number" id="prodOldPrice" placeholder="12500">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Descripción</label>
+                <textarea id="prodDesc" placeholder="Algodón peinado 220gr..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Badge (opcional)</label>
+                    <select id="prodBadge">
+                        <option value="">Sin badge</option>
+                        <option value="Nuevo">Nuevo</option>
+                        <option value="-20%">-20%</option>
+                        <option value="-30%">-30%</option>
+                        <option value="-50%">-50%</option>
+                        <option value="Popular">Popular</option>
+                        <option value="Últimas">Últimas unidades</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Emoji (sin imagen)</label>
+                    <input type="text" id="prodEmoji" placeholder="👕" maxlength="2">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Foto del producto</label>
+                <div class="img-upload" onclick="document.getElementById('prodImage').click()">
+                    <input type="file" id="prodImage" accept="image/*" onchange="previewImage(event)">
+                    <p>📁 Click para seleccionar imagen</p>
+                    <img id="imgPreview" class="img-preview">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Link de WhatsApp para este producto (opcional)</label>
+                <input type="text" id="prodWhatsApp" placeholder="Se genera automáticamente si lo dejás vacío">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="saveProduct()">💾 Guardar</button>
+                <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado
+        let products = JSON.parse(localStorage.getItem('urbastyle_products')) || [];
+        let config = JSON.parse(localStorage.getItem('urbastyle_config')) || {
+            whatsappNumber: '5491112345678',
+            storeName: 'UrbaStyle'
+        };
+
+        // Init
+        function init() {
+            renderProducts();
+            loadConfig();
+            updateStats();
+        }
+
+        // Render products list
+        function renderProducts() {
+            const list = document.getElementById('productList');
+            if (products.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#888; padding:2rem;">No hay productos. Agregá uno nuevo.</p>';
+                return;
+            }
+
+            list.innerHTML = products.map((p, i) => `
+                <div class="product-item">
+                    <div class="product-item-img">
+                        ${p.image ? `<img src="${p.image}" alt="${p.name}">` : (p.emoji || '📦')}
+                    </div>
+                    <div class="product-item-info">
+                        <h4>${p.name}</h4>
+                        <p>$${p.price.toLocaleString()} ${p.oldPrice ? `<s style="color:#ccc">$${p.oldPrice.toLocaleString()}</s>` : ''}</p>
+                    </div>
+                    <div class="product-item-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="editProduct(${i})">✏️</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteProduct(${i})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open add modal
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Agregar Producto';
+            document.getElementById('editId').value = '';
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodOldPrice').value = '';
+            document.getElementById('prodDesc').value = '';
+            document.getElementById('prodBadge').value = '';
+            document.getElementById('prodEmoji').value = '👕';
+            document.getElementById('prodWhatsApp').value = '';
+            document.getElementById('imgPreview').style.display = 'none';
+            document.getElementById('imgPreview').src = '';
+            document.getElementById('prodImage').value = '';
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        // Edit product
+        function editProduct(index) {
+            const p = products[index];
+            document.getElementById('modalTitle').textContent = 'Editar Producto';
+            document.getElementById('editId').value = index;
+            document.getElementById('prodName').value = p.name;
+            document.getElementById('prodPrice').value = p.price;
+            document.getElementById('prodOldPrice').value = p.oldPrice || '';
+            document.getElementById('prodDesc').value = p.description || '';
+            document.getElementById('prodBadge').value = p.badge || '';
+            document.getElementById('prodEmoji').value = p.emoji || '📦';
+            document.getElementById('prodWhatsApp').value = p.whatsappText || '';
+            if (p.image) {
+                document.getElementById('imgPreview').src = p.image;
+                document.getElementById('imgPreview').style.display = 'block';
+            } else {
+                document.getElementById('imgPreview').style.display = 'none';
+            }
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        // Preview image
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Compress image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 400;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxSize) { h = h * maxSize / w; w = maxSize; }
+                    else if (h > maxSize) { w = w * maxSize / h; h = maxSize; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.7);
+                    document.getElementById('imgPreview').src = compressed;
+                    document.getElementById('imgPreview').style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Save product
+        function saveProduct() {
+            const name = document.getElementById('prodName').value.trim();
+            const price = document.getElementById('prodPrice').value;
+
+            if (!name || !price) {
+                alert('Completá el nombre y el precio.');
+                return;
+            }
+
+            const product = {
+                name: name,
+                price: parseInt(price),
+                oldPrice: document.getElementById('prodOldPrice').value ? parseInt(document.getElementById('prodOldPrice').value) : null,
+                description: document.getElementById('prodDesc').value.trim(),
+                badge: document.getElementById('prodBadge').value,
+                emoji: document.getElementById('prodEmoji').value || '📦',
+                image: document.getElementById('imgPreview').src || null,
+                whatsappText: document.getElementById('prodWhatsApp').value.trim(),
+                createdAt: new Date().toISOString()
+            };
+
+            const editId = document.getElementById('editId').value;
+            if (editId !== '') {
+                product.createdAt = products[parseInt(editId)].createdAt;
+                products[parseInt(editId)] = product;
+            } else {
+                products.push(product);
+            }
+
+            saveToStorage();
+            renderProducts();
+            updateStats();
+            closeModal();
+        }
+
+        // Delete product
+        function deleteProduct(index) {
+            if (confirm(`¿Eliminar "${products[index].name}"?`)) {
+                products.splice(index, 1);
+                saveToStorage();
+                renderProducts();
+                updateStats();
+            }
+        }
+
+        // Save to localStorage
+        function saveToStorage() {
+            localStorage.setItem('urbastyle_products', JSON.stringify(products));
+            localStorage.setItem('urbastyle_lastUpdate', new Date().toLocaleString());
+        }
+
+        // Load config
+        function loadConfig() {
+            document.getElementById('whatsappNumber').value = config.whatsappNumber;
+            document.getElementById('storeName').value = config.storeName;
+        }
+
+        // Save config
+        function saveConfig() {
+            config.whatsappNumber = document.getElementById('whatsappNumber').value.trim();
+            config.storeName = document.getElementById('storeName').value.trim();
+            localStorage.setItem('urbastyle_config', JSON.stringify(config));
+            alert('Configuración guardada ✅');
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('totalProducts').textContent = products.length;
+            const lastUpdate = localStorage.getItem('urbastyle_lastUpdate');
+            document.getElementById('lastUpdate').textContent = lastUpdate || '-';
+        }
+
+        // Export data
+        function exportData() {
+            const data = {
+                products: products,
+                config: config,
+                exportedAt: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `urbastyle-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Import data
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.products) {
+                        if (confirm(`Importar ${data.products.length} productos? Esto reemplazará los actuales.`)) {
+                            products = data.products;
+                            if (data.config) config = data.config;
+                            saveToStorage();
+                            localStorage.setItem('urbastyle_config', JSON.stringify(config));
+                            renderProducts();
+                            loadConfig();
+                            updateStats();
+                            alert('Importado correctamente ✅');
+                        }
+                    }
+                } catch (err) {
+                    alert('Archivo inválido.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Click outside modal to close
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Init
+        init();
+    </script>
+
+</body>
+</html>
