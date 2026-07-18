@@ -565,7 +565,7 @@
             <a href="#contacto">Contacto</a>
         </nav>
         <div class="header-actions">
-            <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info" title="WhatsApp">💬</a>
+            <a href="https://wa.me/5491155551234?text=Hola%2C%20quiero%20info" title="WhatsApp">💬</a>
             <a href="#contacto" title="Carrito">🛒</a>
         </div>
     </header>
@@ -648,7 +648,7 @@
     <section class="banner-app">
         <h2>HACÉ TU PEDIDO POR WHATSAPP</h2>
         <p>Respondemos al toque. Consultá por talles, colores y envíos a todo el país.</p>
-        <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="btn-whatsapp" target="_blank">
+        <a href="https://wa.me/5491155551234?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="btn-whatsapp" target="_blank">
             💬 ESCRIBINOS AHORA
         </a>
     </section>
@@ -670,7 +670,7 @@
             </div>
             <div class="footer-col">
                 <h4>Servicio al cliente</h4>
-                <a href="https://wa.me/5491112345678?text=Hola%2C%20necesito%20ayuda" target="_blank">WhatsApp</a>
+                <a href="https://wa.me/5491155551234?text=Hola%2C%20necesito%20ayuda" target="_blank">WhatsApp</a>
                 <a href="#">Horarios de atención</a>
                 <a href="#">Preguntas frecuentes</a>
             </div>
@@ -706,7 +706,9 @@
         // Actualizar links de WhatsApp
         document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
             const href = link.getAttribute('href');
-            link.setAttribute('href', href.replace(/5491155551234/, config.whatsappNumber));
+            // Reemplazar cualquier número de teléfono en el href
+            const newHref = href.replace(/wa\.me\/\d+/, 'wa.me/' + config.whatsappNumber);
+            link.setAttribute('href', newHref);
         });
 
         // Cargar productos
