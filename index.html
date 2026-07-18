@@ -3,98 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UrbaStyle - Tienda de Ropa</title>
+    <title>UrbaStyle - Moda urbana para todos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #f8f9fa;
+            background: #fff;
             color: #1a1a1a;
             line-height: 1.6;
         }
 
         /* Header */
         header {
-            background: #1a1a1a;
-            color: #fff;
-            padding: 1rem 2rem;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 0 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 70px;
             position: sticky;
             top: 0;
             z-index: 100;
         }
 
-        header h1 {
-            font-size: 1.5rem;
+        .logo {
+            font-size: 1.8rem;
             font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: #1a1a1a;
         }
 
-        header h1 span { color: #ff4d4d; }
+        .logo span { color: #ff4d4d; }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
 
         nav a {
-            color: #ccc;
+            color: #333;
             text-decoration: none;
-            margin-left: 1.5rem;
             font-weight: 500;
+            font-size: 0.95rem;
             transition: color 0.2s;
+            position: relative;
         }
 
         nav a:hover { color: #ff4d4d; }
 
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff4d4d;
+            transition: width 0.2s;
+        }
+
+        nav a:hover::after { width: 100%; }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .header-actions a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+        }
+
+        .header-actions a:hover { color: #ff4d4d; }
+
         /* Hero */
         .hero {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
             background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            padding: 5rem 2rem;
+            color: #fff;
+            overflow: hidden;
         }
 
-        .hero h2 {
-            font-size: 3rem;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
             font-weight: 800;
             margin-bottom: 1rem;
+            letter-spacing: 2px;
+            line-height: 1.1;
         }
+
+        .hero h1 span { color: #ff4d4d; }
 
         .hero p {
-            font-size: 1.2rem;
-            color: #aaa;
+            font-size: 1.3rem;
+            color: #ccc;
             margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+            font-weight: 300;
         }
 
-        .btn {
+        .btn-hero {
             display: inline-block;
             background: #ff4d4d;
             color: #fff;
-            padding: 0.8rem 2rem;
+            padding: 1rem 2.5rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            transition: background 0.2s, transform 0.2s;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid #ff4d4d;
         }
 
-        .btn:hover {
-            background: #e63939;
+        .btn-hero:hover {
+            background: transparent;
+            color: #ff4d4d;
             transform: translateY(-2px);
         }
 
-        /* Productos */
-        .productos {
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 20% 80%, #ff4d4d 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, #ff4d4d 0%, transparent 50%);
+        }
+
+        /* Categorías */
+        .categorias {
             padding: 4rem 2rem;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
 
-        .productos h2 {
+        .categorias h2 {
             text-align: center;
             font-size: 2rem;
             font-weight: 700;
@@ -102,84 +169,347 @@
             position: relative;
         }
 
-        .productos h2::after {
+        .categorias h2::after {
             content: '';
             display: block;
             width: 60px;
             height: 3px;
             background: #ff4d4d;
-            margin: 0.5rem auto 0;
+            margin: 1rem auto 0;
         }
 
-        .grid {
+        .cats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
         }
 
-        .producto {
-            background: #fff;
+        .cat-card {
+            position: relative;
+            height: 300px;
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            group: true;
         }
 
-        .producto:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-        }
-
-        .producto-img {
+        .cat-card-bg {
             width: 100%;
-            height: 300px;
-            object-fit: cover;
-            background: #e0e0e0;
+            height: 100%;
+            background: #f5f5f5;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
-            color: #999;
+            font-size: 5rem;
+            transition: transform 0.5s;
         }
 
-        .producto-body {
-            padding: 1.5rem;
+        .cat-card:hover .cat-card-bg {
+            transform: scale(1.05);
         }
 
-        .producto-body h3 {
-            font-size: 1.1rem;
+        .cat-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: #fff;
+        }
+
+        .cat-card-overlay h3 {
+            font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 0.3rem;
         }
 
-        .producto-body .precio {
-            font-size: 1.3rem;
+        .cat-card-overlay p {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Colecciones */
+        .colecciones {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .colecciones h2 {
+            text-align: center;
+            font-size: 2rem;
             font-weight: 700;
-            color: #ff4d4d;
+            margin-bottom: 3rem;
+        }
+
+        .colecciones h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #ff4d4d;
+            margin: 1rem auto 0;
+        }
+
+        .coll-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .coll-card {
+            position: relative;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .coll-card-bg {
+            width: 100%;
+            height: 100%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            transition: transform 0.5s;
+        }
+
+        .coll-card:hover .coll-card-bg {
+            transform: scale(1.03);
+        }
+
+        .coll-card-content {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            max-width: 60%;
+        }
+
+        .coll-card-content .badge {
+            display: inline-block;
+            background: #ff4d4d;
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .coll-card-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .coll-card-content p {
+            color: #eee;
+            font-size: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Productos destacados */
+        .destacados {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            border-radius: 20px;
+        }
+
+        .destacados h2 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .destacados h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #ff4d4d;
+            margin: 1rem auto 0;
+        }
+
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .prod-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .prod-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .prod-img {
+            height: 280px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .prod-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #ff4d4d;
+            color: #fff;
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .prod-body {
+            padding: 1.5rem;
+        }
+
+        .prod-body h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #1a1a1a;
+        }
+
+        .prod-body .precio {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
             margin-bottom: 1rem;
         }
 
-        .producto-body p {
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 1.2rem;
+        .prod-body .precio-actual {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ff4d4d;
         }
 
-        .btn-whatsapp-small {
+        .prod-body .precio-ant {
+            font-size: 0.9rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .prod-body .btn-add {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .prod-body .btn-add:hover {
+            background: #333;
+        }
+
+        /* Banner app */
+        .banner-app {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .banner-app h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .banner-app p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .banner-app .btn-whatsapp {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
             background: #25D366;
             color: #fff;
-            padding: 0.6rem 1.2rem;
+            padding: 1rem 2rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.9rem;
-            transition: background 0.2s;
+            font-size: 1.1rem;
+            transition: all 0.3s;
         }
 
-        .btn-whatsapp-small:hover { background: #1da851; }
+        .banner-app .btn-whatsapp:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #888;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover { color: #ff4d4d; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
 
         /* WhatsApp flotante */
         .whatsapp-float {
@@ -197,27 +527,29 @@
             font-size: 2rem;
             text-decoration: none;
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-            transition: transform 0.2s;
+            transition: all 0.3s;
             z-index: 200;
         }
 
-        .whatsapp-float:hover { transform: scale(1.1); }
-
-        /* Footer */
-        footer {
-            background: #1a1a1a;
-            color: #888;
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.9rem;
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
         }
 
         /* Responsive */
+        @media (max-width: 1024px) {
+            .cats-grid, .prod-grid { grid-template-columns: repeat(2, 1fr); }
+            .coll-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
         @media (max-width: 768px) {
-            header { flex-direction: column; gap: 1rem; }
-            nav a { margin: 0 0.75rem; }
-            .hero h2 { font-size: 2rem; }
+            header { flex-direction: column; height: auto; padding: 1rem; gap: 1rem; }
+            nav { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 2.5rem; }
             .hero p { font-size: 1rem; }
+            .cats-grid, .prod-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -225,101 +557,204 @@
 
     <!-- Header -->
     <header>
-        <h1>Urba<span>Style</span></h1>
+        <a href="#" class="logo">Urba<span>Style</span></a>
         <nav>
-            <a href="#productos">Productos</a>
+            <a href="#productos">Hombre</a>
+            <a href="#productos">Mujer</a>
+            <a href="#productos">Accesorios</a>
             <a href="#contacto">Contacto</a>
         </nav>
+        <div class="header-actions">
+            <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info" title="WhatsApp">💬</a>
+            <a href="#contacto" title="Carrito">🛒</a>
+        </div>
     </header>
 
     <!-- Hero -->
     <section class="hero">
-        <h2>ESTILO QUE HABLA</h2>
-        <p>Ropa urbana con personalidad. Looks que marcan la diferencia, directo a tu puerta.</p>
-        <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="btn" target="_blank">🛒 COMPRAR AHORA</a>
-    </section>
-
-    <!-- Productos -->
-    <section class="productos" id="productos">
-        <h2>PRODUCTOS DESTACADOS</h2>
-        <div class="grid">
-
-            <div class="producto">
-                <div class="producto-img">👕</div>
-                <div class="producto-body">
-                    <h3>Remera Oversize</h3>
-                    <div class="precio">$12.500</div>
-                    <p>Algodón peinado 220gr. Corte relaxed. 6 colores.</p>
-                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Remera%20Oversize" class="btn-whatsapp-small" target="_blank">
-                        💬 Consultar
-                    </a>
-                </div>
-            </div>
-
-            <div class="producto">
-                <div class="producto-img">🧥</div>
-                <div class="producto-body">
-                    <h3>Campera Urbana</h3>
-                    <div class="precio">$28.900</div>
-                    <p>Nylon impermeable, forrada. Capucha desmontable.</p>
-                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Campera%20Urbana" class="btn-whatsapp-small" target="_blank">
-                        💬 Consultar
-                    </a>
-                </div>
-            </div>
-
-            <div class="producto">
-                <div class="producto-img">👖</div>
-                <div class="producto-body">
-                    <h3>Jogger Cargo</h3>
-                    <div class="precio">$18.200</div>
-                    <p>Saraza premium, tiro medio, 4 bolsillos. Elásticos.</p>
-                    <a href="https://wa.me/5491112345678?text=Quiero%20el%20Jogger%20Cargo" class="btn-whatsapp-small" target="_blank">
-                        💬 Consultar
-                    </a>
-                </div>
-            </div>
-
-            <div class="producto">
-                <div class="producto-img">🧢</div>
-                <div class="producto-body">
-                    <h3>Gorra Trucker</h3>
-                    <div class="precio">$7.900</div>
-                    <p>Structurada, malla, visera curva. Personalizable.</p>
-                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Gorra%20Trucker" class="btn-whatsapp-small" target="_blank">
-                        💬 Consultar
-                    </a>
-                </div>
-            </div>
-
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <h1>ESTILO QUE <span>HABLA</span></h1>
+            <p>Ropa urbana con personalidad. Looks que marcan la diferencia, directo a tu puerta.</p>
+            <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="btn-hero" target="_blank">COMPRAR AHORA</a>
         </div>
     </section>
 
-    <!-- Contacto -->
-    <section class="productos" id="contacto">
-        <h2>CONTACTANOS</h2>
-        <div style="text-align: center; max-width: 500px; margin: 0 auto;">
-            <p style="color: #666; margin-bottom: 1.5rem;">
-                Hacé tu pedido por WhatsApp y te respondemos al toque. Consultá por talles, colores y envíos.
-            </p>
-            <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="btn" target="_blank">
-                💬 ESCRIBINOS POR WHATSAPP
+    <!-- Categorías -->
+    <section class="categorias">
+        <h2>BUSCÁ POR CATEGORÍA</h2>
+        <div class="cats-grid">
+            <a href="#productos" class="cat-card">
+                <div class="cat-card-bg">👕</div>
+                <div class="cat-card-overlay">
+                    <h3>Remeras</h3>
+                    <p>Oversize, clásicas y más</p>
+                </div>
             </a>
-            <p style="margin-top: 1rem; color: #888; font-size: 0.9rem;">
-                ⏱ Respuesta en menos de 5 minutos
-            </p>
+            <a href="#productos" class="cat-card">
+                <div class="cat-card-bg">👖</div>
+                <div class="cat-card-overlay">
+                    <h3>Pantalones</h3>
+                    <p>Joggers, cargo y vaqueros</p>
+                </div>
+            </a>
+            <a href="#productos" class="cat-card">
+                <div class="cat-card-bg">🧥</div>
+                <div class="cat-card-overlay">
+                    <h3>Camperas</h3>
+                    <p>Para todas las estaciones</p>
+                </div>
+            </a>
+            <a href="#productos" class="cat-card">
+                <div class="cat-card-bg">🧢</div>
+                <div class="cat-card-overlay">
+                    <h3>Accesorios</h3>
+                    <p>Gorras, bolsos y más</p>
+                </div>
+            </a>
         </div>
     </section>
+
+    <!-- Colecciones -->
+    <section class="colecciones">
+        <h2>COLECCIONES DESTACADAS</h2>
+        <div class="coll-grid">
+            <a href="#productos" class="coll-card">
+                <div class="coll-card-bg">🔥</div>
+                <div class="coll-card-content">
+                    <span class="badge">Nuevo</span>
+                    <h3>Colección Verano</h3>
+                    <p>Prendas frescas para los días más calurosos</p>
+                </div>
+            </a>
+            <a href="#productos" class="coll-card">
+                <div class="coll-card-bg">⭐</div>
+                <div class="coll-card-content">
+                    <span class="badge">Popular</span>
+                    <h3>Esenciales Urbanos</h3>
+                    <p>Lo básico con estilo</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Productos destacados -->
+    <section class="destacados" id="productos">
+        <h2>PRODUCTOS DESTACADOS</h2>
+        <div class="prod-grid">
+
+            <div class="prod-card">
+                <div class="prod-img">
+                    <span class="prod-badge">-20%</span>
+                    👕
+                </div>
+                <div class="prod-body">
+                    <h3>Remera Oversize</h3>
+                    <div class="precio">
+                        <span class="precio-actual">$10.000</span>
+                        <span class="precio-ant">$12.500</span>
+                    </div>
+                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Remera%20Oversize" class="btn-add" target="_blank">
+                        💬 Consultar
+                    </a>
+                </div>
+            </div>
+
+            <div class="prod-card">
+                <div class="prod-img">
+                    👖
+                </div>
+                <div class="prod-body">
+                    <h3>Jogger Cargo</h3>
+                    <div class="precio">
+                        <span class="precio-actual">$18.200</span>
+                    </div>
+                    <a href="https://wa.me/5491112345678?text=Quiero%20el%20Jogger%20Cargo" class="btn-add" target="_blank">
+                        💬 Consultar
+                    </a>
+                </div>
+            </div>
+
+            <div class="prod-card">
+                <div class="prod-img">
+                    <span class="prod-badge">Nuevo</span>
+                    🧥
+                </div>
+                <div class="prod-body">
+                    <h3>Campera Urbana</h3>
+                    <div class="precio">
+                        <span class="precio-actual">$28.900</span>
+                    </div>
+                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Campera%20Urbana" class="btn-add" target="_blank">
+                        💬 Consultar
+                    </a>
+                </div>
+            </div>
+
+            <div class="prod-card">
+                <div class="prod-img">
+                    🧢
+                </div>
+                <div class="prod-body">
+                    <h3>Gorra Trucker</h3>
+                    <div class="precio">
+                        <span class="precio-actual">$7.900</span>
+                    </div>
+                    <a href="https://wa.me/5491112345678?text=Quiero%20la%20Gorra%20Trucker" class="btn-add" target="_blank">
+                        💬 Consultar
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Banner App -->
+    <section class="banner-app">
+        <h2>HACÉ TU PEDIDO POR WHATSAPP</h2>
+        <p>Respondemos al toque. Consultá por talles, colores y envíos a todo el país.</p>
+        <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="btn-whatsapp" target="_blank">
+            💬 ESCRIBINOS AHORA
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>UrbaStyle</h4>
+                <a href="#">Sobre nosotros</a>
+                <a href="#">Trabaja con nosotros</a>
+                <a href="#">Prensa</a>
+            </div>
+            <div class="footer-col">
+                <h4>Ayuda</h4>
+                <a href="#">Centro de ayuda</a>
+                <a href="#">Estado del pedido</a>
+                <a href="#">Devoluciones</a>
+            </div>
+            <div class="footer-col">
+                <h4>Servicio al cliente</h4>
+                <a href="https://wa.me/5491112345678?text=Hola%2C%20necesito%20ayuda" target="_blank">WhatsApp</a>
+                <a href="#">Horarios de atención</a>
+                <a href="#">Preguntas frecuentes</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 UrbaStyle — Moda urbana con actitud. Hecho en Argentina 🇦🇷</p>
+        </div>
+    </footer>
 
     <!-- WhatsApp Flotante -->
     <a href="https://wa.me/5491112345678?text=Hola%2C%20quiero%20info%20sobre%20sus%20productos" class="whatsapp-float" target="_blank" title="Chateá con nosotros">
         💬
     </a>
-
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 UrbaStyle — Ropa urbana con actitud. Hecho en Argentina 🇦🇷</p>
-    </footer>
 
 </body>
 </html>
