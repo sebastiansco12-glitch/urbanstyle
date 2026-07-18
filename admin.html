@@ -277,9 +277,34 @@
 </head>
 <body>
 
+    <!-- Login Screen -->
+    <div id="loginScreen" style="display:flex; align-items:center; justify-content:center; min-height:100vh; background:#f5f5f5;">
+        <div style="background:#fff; padding:3rem; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.1); width:100%; max-width:400px; text-align:center;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🔐</div>
+            <h2 style="margin-bottom:0.5rem;">Urba<span style="color:#ff4d4d;">Style</span> Admin</h2>
+            <p style="color:#888; margin-bottom:2rem; font-size:0.9rem;">Ingresá tus credenciales para acceder</p>
+            <div class="form-group" style="text-align:left;">
+                <label>Usuario</label>
+                <input type="text" id="loginUser" placeholder="Tu usuario" style="width:100%; padding:0.7rem; border:1px solid #ddd; border-radius:8px; font-size:0.95rem;">
+            </div>
+            <div class="form-group" style="text-align:left;">
+                <label>Contraseña</label>
+                <input type="password" id="loginPass" placeholder="Tu contraseña" style="width:100%; padding:0.7rem; border:1px solid #ddd; border-radius:8px; font-size:0.95rem;" onkeydown="if(event.key==='Enter')checkLogin()">
+            </div>
+            <div id="loginError" style="color:#ff4d4d; font-size:0.85rem; margin-bottom:1rem; display:none;">Usuario o contraseña incorrectos</div>
+            <button class="btn btn-primary" onclick="checkLogin()" style="width:100%; padding:0.8rem; font-size:1rem;">Ingresar</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel (oculto hasta login) -->
+    <div id="adminPanel" style="display:none;">
     <div class="admin-header">
         <h1>Urba<span>Style</span> Admin</h1>
-        <a href="index.html">← Volver a la tienda</a>
+        <div style="display:flex; gap:1rem; align-items:center;">
+            <span style="color:#888; font-size:0.85rem;">👤 sebastian</span>
+            <a href="index.html">← Volver a la tienda</a>
+            <a href="#" onclick="logout()" style="background:#ff4d4d;">Cerrar sesión</a>
+        </div>
     </div>
 
     <div class="admin-container">
@@ -347,6 +372,9 @@
             </div>
         </div>
     </div>
+
+    </div><!-- /admin-container -->
+    </div><!-- /admin-panel -->
 
     <!-- Modal Agregar/Editar -->
     <div class="modal-overlay" id="productModal">
@@ -417,6 +445,50 @@
     </div>
 
     <script>
+        // Credenciales (protección básica en cliente)
+        const ADMIN_USER = 'sebastian';
+        const ADMIN_PASS = '123456789';
+
+        // Verificar si ya está logueado
+        function checkSession() {
+            const logged = localStorage.getItem('urbastyle_logged_in');
+            if (logged === 'true') {
+                showAdmin();
+            }
+        }
+
+        // Login
+        function checkLogin() {
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value;
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                localStorage.setItem('urbastyle_logged_in', 'true');
+                document.getElementById('loginError').style.display = 'none';
+                showAdmin();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('loginPass').value = '';
+                document.getElementById('loginPass').focus();
+            }
+        }
+
+        // Mostrar admin
+        function showAdmin() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            init();
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('urbastyle_logged_in');
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+        }
+
         // Estado
         let products = JSON.parse(localStorage.getItem('urbastyle_products')) || [];
         let config = JSON.parse(localStorage.getItem('urbastyle_config')) || {
@@ -430,6 +502,9 @@
             loadConfig();
             updateStats();
         }
+
+        // Verificar sesión al cargar
+        checkSession();
 
         // Render products list
         function renderProducts() {
