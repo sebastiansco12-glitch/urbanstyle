@@ -700,13 +700,16 @@
             { name: 'Gorra Trucker', price: 7900, oldPrice: null, description: 'Structurada, malla, visera curva. Personalizable.', badge: '', emoji: '🧢', image: null }
         ];
 
-        // Cargar config
-        const config = JSON.parse(localStorage.getItem('urbastyle_config')) || { whatsappNumber: '5491155551234' };
+        // Cargar config y limpiar número
+        const rawConfig = JSON.parse(localStorage.getItem('urbastyle_config')) || { whatsappNumber: '5491155551234' };
+        const config = {
+            whatsappNumber: (rawConfig.whatsappNumber || '5491155551234').replace(/[\s\-\(\)\+]/g, ''),
+            storeName: rawConfig.storeName || 'UrbaStyle'
+        };
 
         // Actualizar links de WhatsApp
         document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
             const href = link.getAttribute('href');
-            // Reemplazar cualquier número de teléfono en el href
             const newHref = href.replace(/wa\.me\/\d+/, 'wa.me/' + config.whatsappNumber);
             link.setAttribute('href', newHref);
         });

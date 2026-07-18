@@ -446,10 +446,18 @@ function renderAdmin() {
     }
 
     window.saveConfig = function() {
-        config.whatsappNumber = document.getElementById('whatsappNumber').value.trim();
+        // Limpiar número: quitar espacios, guiones, paréntesis, +
+        const raw = document.getElementById('whatsappNumber').value.trim();
+        const cleaned = raw.replace(/[\s\-\(\)\+]/g, '');
+        if (!cleaned || cleaned.length < 8) {
+            alert('El número de WhatsApp parece inválido. Revisalo.');
+            return;
+        }
+        config.whatsappNumber = cleaned;
         config.storeName = document.getElementById('storeName').value.trim();
         localStorage.setItem('urbastyle_config', JSON.stringify(config));
-        alert('Configuración guardada ✅');
+        document.getElementById('whatsappNumber').value = cleaned;
+        alert('Configuración guardada ✅\nNúmero guardado: ' + cleaned);
     };
 
     window.exportData = function() {
